@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oxford medical listening · Dr Sarah Thornton · Ishak ZERDAZI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f0ece4;
+            font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;
+            color: #1e1e1e;
+            padding: 2rem 1.5rem;
+            line-height: 1.6;
+        }
+        .sheet {
+            max-width: 950px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2.5rem 3rem;
+            border: 1px solid #cfc7bb;
+        }
+        h1 {
+            font-size: 2.5rem;
+            border-bottom: 3px solid #9e2b2b;
+            padding-bottom: 0.2rem;
+            margin-bottom: 0.2rem;
+            font-variant: small-caps;
+            letter-spacing: 1px;
+            color: #2c3e4e;
+        }
+        .subhead {
+            display: flex;
+            justify-content: space-between;
+            font-style: italic;
+            color: #5d4f3f;
+            margin-bottom: 2rem;
+            border-bottom: 1px dashed #b9ae9e;
+            padding-bottom: 0.6rem;
+        }
+        .lecture-card {
+            background: #f2f0eb;
+            border-left: 12px solid #866b4f;
+            padding: 1.8rem 2rem;
+            margin: 1.5rem 0 2rem;
+        }
+        .lecture-card h3 {
+            margin-top: 0;
+            color: #3e2f20;
+            font-size: 1.5rem;
+            border-bottom: 1px dotted #a28b72;
+            padding-bottom: 0.3rem;
+            margin-bottom: 1rem;
+        }
+        .audio-player {
+            background: #e5dfd6;
+            padding: 1.5rem;
+            border-radius: 0px;
+            margin: 1.2rem 0 0.5rem;
+            border: 1px solid #b7a58b;
+            text-align: center;
+        }
+        .audio-note {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #2d4a3b;
+        }
+        .speaker-badge {
+            display: inline-block;
+            background: #215a6b;
+            color: white;
+            padding: 0.2rem 1.2rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-speak {
+            background: #2f6d5a;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1.3rem;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            border: 1px solid #1b4236;
+            transition: 0.15s;
+            margin: 0.5rem 0;
+        }
+        .btn-speak:hover {
+            background: #9e2b2b;
+        }
+        .quiz-container {
+            background: #fcf9f4;
+            border: 1px solid #b1977e;
+            padding: 2rem 2.5rem;
+            margin: 2.2rem 0 1.5rem;
+        }
+        .quiz-container h2 {
+            background: #9e2b2b;
+            color: white;
+            padding: 0.4rem 1.5rem;
+            display: inline-block;
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-top: -2.8rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #6a1e1e;
+        }
+        .question-item {
+            margin: 1.4rem 0;
+            padding: 0.5rem 0.7rem;
+            border-bottom: 1px solid #ddd6cb;
+        }
+        .q-num {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #215a6b;
+            display: inline-block;
+            margin-right: 0.8rem;
+        }
+        .q-text {
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 2rem;
+            margin: 0.8rem 0 0.3rem;
+            padding-left: 1.2rem;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        input[type="radio"] {
+            transform: scale(1.1);
+            accent-color: #9e2b2b;
+        }
+        .submit-area {
+            margin: 2.5rem 0 1rem;
+            text-align: center;
+        }
+        button {
+            background: #215a6b;
+            color: white;
+            border: none;
+            padding: 0.9rem 2.8rem;
+            font-size: 1.4rem;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: 1px solid #14323b;
+            transition: 0.15s;
+        }
+        button:hover {
+            background: #9e2b2b;
+        }
+        .results {
+            background: #e9e3d8;
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0;
+            font-size: 1.4rem;
+            border: 2px solid #9e2b2b;
+            display: none;
+        }
+        .footer {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #5e564b;
+            border-top: 1px solid #ccc;
+            margin-top: 2rem;
+            padding-top: 0.6rem;
+        }
+        .brit-voice {
+            font-weight: 400;
+            color: #5a3e2b;
+        }
+        .hidden-answer-key {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="sheet">
+
+<h1>Ishak ZERDAZI · listening assessment</h1>
+<div class="subhead">
+    <span>Dr Sarah Thornton · consultant gynaecologist · Oxford clinical tutor</span>
+    <span>British English · modules 1–3 integrated</span>
+</div>
+
+<!-- PURE AUDIO with NO displayed lecture text and NO answer key visible to students -->
+<div class="lecture-card">
+    <h3>🎧 listening exercise · 20 marks</h3>
+    <p><span class="speaker-badge">AUDIO ONLY · DR SARAH THORNTON</span></p>
+    <div class="audio-player">
+        <div class="audio-note">▶️ click the button to hear the lecture (British female voice). You can listen multiple times.</div>
+        <!-- speech synthesis button - generates the lecture in a natural British female voice -->
+        <button class="btn-speak" id="playLectureBtn">🔊 PLAY LECTURE (DR THORNTON)</button>
+        <p style="font-size: 0.9rem; margin-top: 1rem; color: #4a3b2c;"><i>Listen carefully. The lecture includes clinical information about a gynaecology case. Then answer the 20 questions below.</i></p>
+    </div>
+    <p class="brit-voice" style="margin-top: 0.8rem;">🎓 <b>You will hear: patient presentation, symptoms, hospital communication, staff roles, directions, and management. Vocabulary from modules 1, 2 and 3.</b></p>
+</div>
+
+<!-- 20 MCQs – based entirely on the listening -->
+<div class="quiz-container">
+    <h2>📋 MCQ (20 marks)</h2>
+    <p><i>Choose the best answer based <u>only</u> on what you heard in the lecture.</i></p>
+
+    <form id="quizForm">
+        <!-- questions 1-20 : the correct answers are set according to the script (see internal hidden key) -->
+        <!-- Q1 -->
+        <div class="question-item">
+            <span class="q-num">1.</span> <span class="q-text">What is the patient's main presenting complaint?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q1" value="A"> A) headache and dizziness</label>
+                <label class="option"><input type="radio" name="q1" value="B"> B) acute lower abdominal pain</label>
+                <label class="option"><input type="radio" name="q1" value="C"> C) heavy vaginal bleeding</label>
+                <label class="option"><input type="radio" name="q1" value="D"> D) back pain and fever</label>
+            </div>
+        </div>
+        <!-- Q2 -->
+        <div class="question-item">
+            <span class="q-num">2.</span> <span class="q-text">How does she describe the character of her pain?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q2" value="A"> A) dull and aching</label>
+                <label class="option"><input type="radio" name="q2" value="B"> B) colicky and intermittent</label>
+                <label class="option"><input type="radio" name="q2" value="C"> C) sharp and stabbing</label>
+                <label class="option"><input type="radio" name="q2" value="D"> D) burning and throbbing</label>
+            </div>
+        </div>
+        <!-- Q3 -->
+        <div class="question-item">
+            <span class="q-num">3.</span> <span class="q-text">Where is the pain localised?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q3" value="A"> A) left lower quadrant</label>
+                <label class="option"><input type="radio" name="q3" value="B"> B) right lower quadrant</label>
+                <label class="option"><input type="radio" name="q3" value="C"> C) suprapubic region</label>
+                <label class="option"><input type="radio" name="q3" value="D"> D) generalised abdomen</label>
+            </div>
+        </div>
+        <!-- Q4 -->
+        <div class="question-item">
+            <span class="q-num">4.</span> <span class="q-text">Where does the pain radiate to?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q4" value="A"> A) left shoulder</label>
+                <label class="option"><input type="radio" name="q4" value="B"> B) right groin</label>
+                <label class="option"><input type="radio" name="q4" value="C"> C) lower back</label>
+                <label class="option"><input type="radio" name="q4" value="D"> D) upper thigh</label>
+            </div>
+        </div>
+        <!-- Q5 -->
+        <div class="question-item">
+            <span class="q-num">5.</span> <span class="q-text">Which associated gastrointestinal symptom does she report?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q5" value="A"> A) vomiting</label>
+                <label class="option"><input type="radio" name="q5" value="B"> B) diarrhoea</label>
+                <label class="option"><input type="radio" name="q5" value="C"> C) nausea</label>
+                <label class="option"><input type="radio" name="q5" value="D"> D) heartburn</label>
+            </div>
+        </div>
+        <!-- Q6 -->
+        <div class="question-item">
+            <span class="q-num">6.</span> <span class="q-text">What systemic symptom does she mention when asked?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q6" value="A"> A) night sweats</label>
+                <label class="option"><input type="radio" name="q6" value="B"> B) fatigue</label>
+                <label class="option"><input type="radio" name="q6" value="C"> C) weight loss</label>
+                <label class="option"><input type="radio" name="q6" value="D"> D) fever</label>
+            </div>
+        </div>
+        <!-- Q7 -->
+        <div class="question-item">
+            <span class="q-num">7.</span> <span class="q-text">Why is her vaginal bleeding considered a red flag?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q7" value="A"> A) she is on HRT</label>
+                <label class="option"><input type="radio" name="q7" value="B"> B) she is postmenopausal</label>
+                <label class="option"><input type="radio" name="q7" value="C"> C) she has a history of fibroids</label>
+                <label class="option"><input type="radio" name="q7" value="D"> D) the bleeding is heavy</label>
+            </div>
+        </div>
+        <!-- Q8 -->
+        <div class="question-item">
+            <span class="q-num">8.</span> <span class="q-text">According to the consultant, where is the radiology department located?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q8" value="A"> A) next to the lifts, opposite pharmacy</label>
+                <label class="option"><input type="radio" name="q8" value="B"> B) opposite the lifts, next to pharmacy</label>
+                <label class="option"><input type="radio" name="q8" value="C"> C) on the first floor, beside ICU</label>
+                <label class="option"><input type="radio" name="q8" value="D"> D) at the end of the corridor near maternity</label>
+            </div>
+        </div>
+        <!-- Q9 -->
+        <div class="question-item">
+            <span class="q-num">9.</span> <span class="q-text">Who performs the ultrasound scan?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q9" value="A"> A) the consultant gynaecologist</label>
+                <label class="option"><input type="radio" name="q9" value="B"> B) the radiographer</label>
+                <label class="option"><input type="radio" name="q9" value="C"> C) the phlebotomist</label>
+                <label class="option"><input type="radio" name="q9" value="D"> D) the porter</label>
+            </div>
+        </div>
+        <!-- Q10 -->
+        <div class="question-item">
+            <span class="q-num">10.</span> <span class="q-text">Where is the gynaecology ward?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q10" value="A"> A) ground floor, next to radiology</label>
+                <label class="option"><input type="radio" name="q10" value="B"> B) second floor, at the end of the corridor</label>
+                <label class="option"><input type="radio" name="q10" value="C"> C) first floor, opposite the lifts</label>
+                <label class="option"><input type="radio" name="q10" value="D"> D) third floor, between ICU and pharmacy</label>
+            </div>
+        </div>
+        <!-- Q11 -->
+        <div class="question-item">
+            <span class="q-num">11.</span> <span class="q-text">Who makes the referral call to the gynaecology registrar?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q11" value="A"> A) the head nurse</label>
+                <label class="option"><input type="radio" name="q11" value="B"> B) the ED registrar (Dr Evans)</label>
+                <label class="option"><input type="radio" name="q11" value="C"> C) the consultant gynaecologist</label>
+                <label class="option"><input type="radio" name="q11" value="D"> D) the radiographer</label>
+            </div>
+        </div>
+        <!-- Q12 -->
+        <div class="question-item">
+            <span class="q-num">12.</span> <span class="q-text">Which surgical emergency is mentioned as a possible diagnosis?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q12" value="A"> A) appendicitis</label>
+                <label class="option"><input type="radio" name="q12" value="B"> B) ectopic pregnancy</label>
+                <label class="option"><input type="radio" name="q12" value="C"> C) ovarian torsion</label>
+                <label class="option"><input type="radio" name="q12" value="D"> D) bowel obstruction</label>
+            </div>
+        </div>
+        <!-- Q13 -->
+        <div class="question-item">
+            <span class="q-num">13.</span> <span class="q-text">What contrasting pair of adjectives does the doctor use when explaining to the patient?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q13" value="A"> A) acute / chronic</label>
+                <label class="option"><input type="radio" name="q13" value="B"> B) benign / malignant</label>
+                <label class="option"><input type="radio" name="q13" value="C"> C) localised / generalised</label>
+                <label class="option"><input type="radio" name="q13" value="D"> D) primary / secondary</label>
+            </div>
+        </div>
+        <!-- Q14 -->
+        <div class="question-item">
+            <span class="q-num">14.</span> <span class="q-text">What analgesic does the pharmacist prepare?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q14" value="A"> A) oral ibuprofen</label>
+                <label class="option"><input type="radio" name="q14" value="B"> B) IV paracetamol</label>
+                <label class="option"><input type="radio" name="q14" value="C"> C) morphine</label>
+                <label class="option"><input type="radio" name="q14" value="D"> D) tramadol</label>
+            </div>
+        </div>
+        <!-- Q15 -->
+        <div class="question-item">
+            <span class="q-num">15.</span> <span class="q-text">In the SOAP format mentioned, what does the 'S' stand for?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q15" value="A"> A) symptoms</label>
+                <label class="option"><input type="radio" name="q15" value="B"> B) subjective</label>
+                <label class="option"><input type="radio" name="q15" value="C"> C) site</label>
+                <label class="option"><input type="radio" name="q15" value="D"> D) severity</label>
+            </div>
+        </div>
+        <!-- Q16 -->
+        <div class="question-item">
+            <span class="q-num">16.</span> <span class="q-text">Which word is used to indicate she has no fever?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q16" value="A"> A) apyrexial</label>
+                <label class="option"><input type="radio" name="q16" value="B"> B) afebrile</label>
+                <label class="option"><input type="radio" name="q16" value="C"> C) normothermic</label>
+                <label class="option"><input type="radio" name="q16" value="D"> D) all are used, but 'afebrile' was said</label>
+            </div>
+        </div>
+        <!-- Q17 -->
+        <div class="question-item">
+            <span class="q-num">17.</span> <span class="q-text">Who helps transfer the patient to the ward?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q17" value="A"> A) the radiographer</label>
+                <label class="option"><input type="radio" name="q17" value="B"> B) the porter</label>
+                <label class="option"><input type="radio" name="q17" value="C"> C) the phlebotomist</label>
+                <label class="option"><input type="radio" name="q17" value="D"> D) the consultant</label>
+            </div>
+        </div>
+        <!-- Q18 -->
+        <div class="question-item">
+            <span class="q-num">18.</span> <span class="q-text">What pain score (0-10) does the patient report?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q18" value="A"> A) 5/10</label>
+                <label class="option"><input type="radio" name="q18" value="B"> B) 8/10</label>
+                <label class="option"><input type="radio" name="q18" value="C"> C) 9/10</label>
+                <label class="option"><input type="radio" name="q18" value="D"> D) 10/10</label>
+            </div>
+        </div>
+        <!-- Q19 -->
+        <div class="question-item">
+            <span class="q-num">19.</span> <span class="q-text">Which tumour marker is mentioned in the plan?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q19" value="A"> A) CEA</label>
+                <label class="option"><input type="radio" name="q19" value="B"> B) AFP</label>
+                <label class="option"><input type="radio" name="q19" value="C"> C) CA125</label>
+                <label class="option"><input type="radio" name="q19" value="D"> D) CA19-9</label>
+            </div>
+        </div>
+        <!-- Q20 -->
+        <div class="question-item">
+            <span class="q-num">20.</span> <span class="q-text">What was the endometrial thickness on ultrasound?</span>
+            <div class="options">
+                <label class="option"><input type="radio" name="q20" value="A"> A) 6 mm</label>
+                <label class="option"><input type="radio" name="q20" value="B"> B) 12 mm</label>
+                <label class="option"><input type="radio" name="q20" value="C"> C) 18 mm</label>
+                <label class="option"><input type="radio" name="q20" value="D"> D) 4 mm</label>
+            </div>
+        </div>
+
+        <div class="submit-area">
+            <button type="button" onclick="gradeQuiz()">submit your answers</button>
+        </div>
+    </form>
+
+    <div id="results" class="results"></div>
+</div>
+
+<!-- answer key is hidden in JS and NOT displayed to students -->
+<div class="footer">
+    Ishak ZERDAZI · Oxford style listening · British English · modules 1-3 · auto-graded
+</div>
+
+</div>
+
+<script>
+// Lecture script for Dr Sarah Thornton (British female voice)
+function playLecture() {
+    // cancel any ongoing speech
+    window.speechSynthesis.cancel();
+
+    // Create a new speech synthesis utterance
+    const utterance = new SpeechSynthesisUtterance();
+    
+    // Full lecture text - natural British English monologue
+    utterance.text = `Hello, fourth years. This is Dr Sarah Thornton, consultant gynaecologist. Today we're going to discuss a typical gynaecology referral, focusing on the clinical language you need. 
+
+A 52-year-old woman, Mrs Helen Dubois, presents to the Emergency Department with a three-day history of acute lower abdominal pain. She describes the pain as sharp and stabbing, rated 8 out of 10. It is localised to the right lower quadrant and radiates to her right groin. She also reports nausea but no vomiting. On systemic enquiry, she mentions fatigue and one episode of dizziness when standing up quickly.
+
+Now, notice the language: we use acute because the onset was sudden. The character is sharp and stabbing – that's different from dull or colicky. She has no aggravating or alleviating factors yet. Her obstetric history is G2P2. She is postmenopausal, with her last period 18 months ago. That makes this postmenopausal bleeding a red flag.
+
+Let's move to examination findings. The triage nurse measures her vitals: blood pressure 110 over 70, heart rate 100, and she is afebrile. On palpation, there is tenderness in the right lower quadrant without rebound. The consultant gynaecologist is called. She asks the nurse: "Could you please take Mrs Dubois to radiology for a transvaginal ultrasound? It's on the ground floor, opposite the lifts, next to the pharmacy."
+
+The ultrasound shows a 4-centimetre complex ovarian cyst and a thickened endometrium of 12 millimetres. The radiographer, Mr Khan, performs the scan and reports it immediately. The pharmacist is asked to prepare analgesia – IV paracetamol – and the porter helps transfer the patient to the gynaecology ward, which is on the second floor, at the end of the corridor.
+
+Now, the handover. Dr Evans, the ED registrar, calls the gynaecology registrar: "Hello, this is Dr Evans from Emergency. I'm referring Mrs Dubois, a 52-year-old with acute pelvic pain and a complex ovarian cyst on ultrasound. She is haemodynamically stable. Could you review her for possible ovarian torsion or malignancy? She's on her way to the gynaecology ward." Notice the use of present simple and imperative for clarity.
+
+Let's discuss diagnosis. The main concerns: ovarian torsion – hence the acute stabbing pain – endometrial pathology because of postmenopausal bleeding, and infection. Torsion is a surgical emergency. The plan: bloods including tumour marker CA125, MRI if needed, and diagnostic laparoscopy.
+
+We also need to use the right adjectives when talking to the patient. Explain: "The pain is acute – it started suddenly. The cyst is complex, not simple, so we need to rule out malignancy. But it could also be benign. We'll do more tests."
+
+Finally, document using SOAP. Subjective: 52-year-old, acute onset sharp right lower quadrant pain radiating to groin, associated nausea, postmenopausal bleeding. Objective: afebrile, tenderness, ultrasound findings. Assessment: possible ovarian torsion or complex cyst. Plan: admit, bloods, gynaecology review.
+
+That concludes today's case. Now answer the questions based on what you've just heard.`;
+
+    // Set British female voice if available
+    utterance.lang = 'en-GB';
+    utterance.rate = 0.9; // slightly slower for clarity
+    utterance.pitch = 1.1;
+    
+    // Try to select a British female voice
+    function setBritishFemaleVoice() {
+        const voices = window.speechSynthesis.getVoices();
+        // First try to find a British female voice
+        const preferredVoice = voices.find(voice => 
+            voice.lang.includes('GB') && voice.name.includes('Female') || 
+            voice.lang.includes('en-GB') && voice.name.includes('Samantha') ||
+            voice.lang.includes('en-GB') && voice.name.includes('Kate')
+        );
+        if (preferredVoice) {
+            utterance.voice = preferredVoice;
+        } else {
+            // Fallback to any British voice
+            const britishVoice = voices.find(voice => voice.lang.includes('GB'));
+            if (britishVoice) utterance.voice = britishVoice;
+        }
+    }
+
+    // Voices may not be loaded yet
+    if (window.speechSynthesis.getVoices().length) {
+        setBritishFemaleVoice();
+    } else {
+        window.speechSynthesis.onvoiceschanged = setBritishFemaleVoice;
+    }
+
+    // Speak
+    window.speechSynthesis.speak(utterance);
+}
+
+// Attach event listener to button
+document.getElementById('playLectureBtn').addEventListener('click', playLecture);
+
+// Grading function - answer key hidden in code, not displayed to users
+function gradeQuiz() {
+    // Correct answers based on the lecture
+    const answers = {
+        q1: 'B', q2: 'C', q3: 'B', q4: 'B', q5: 'C',
+        q6: 'B', q7: 'B', q8: 'B', q9: 'B', q10: 'B',
+        q11: 'B', q12: 'C', q13: 'B', q14: 'B', q15: 'B',
+        q16: 'D', q17: 'B', q18: 'B', q19: 'C', q20: 'B'
+    };
+    
+    let score = 0;
+    const total = 20;
+    
+    for (let i = 1; i <= total; i++) {
+        const radios = document.getElementsByName(`q${i}`);
+        let selected = null;
+        for (let r of radios) {
+            if (r.checked) {
+                selected = r.value;
+                break;
+            }
+        }
+        if (selected && selected === answers[`q${i}`]) {
+            score++;
+        }
+    }
+    
+    const resultDiv = document.getElementById('results');
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `🎓 you scored <strong>${score} / 20</strong> (${(score/total*100).toFixed(1)}%)<br>${score >= 14 ? '✅ excellent listening comprehension' : (score >= 10 ? '📘 good, but listen again to improve' : '🔊 listen to the lecture one more time and retry')}`;
+}
+
+// Ensure any ongoing speech is cancelled when page unloads
+window.addEventListener('beforeunload', function() {
+    window.speechSynthesis.cancel();
+});
+</script>
+</body>
+</html>
